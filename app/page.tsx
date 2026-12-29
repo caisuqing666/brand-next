@@ -1,106 +1,48 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { getRecentNodes, STATUS_LABEL } from '@/lib/garden';
-
-const rootedEntries = [
-  { slug: 'presence', title: '临在归位', hint: '先乱的，通常是心' },
-  { slug: 'judgment', title: '判断优先', hint: '先偏的，通常是方向' },
-  { slug: 'action', title: '执行边界', hint: '先散的，通常是行动' },
-  { slug: 'review', title: '复盘沉淀', hint: '先丢的，通常是经验' },
-];
-
-function formatDate(iso: string): string {
-  if (!iso) return '';
-  const [, m, d] = iso.split('-');
-  return m && d ? `${m}-${d}` : iso;
-}
+import { chapters } from '../lib/novel';
 
 export default function Home() {
-  const recentNodes = getRecentNodes(3);
-
+  const [first] = chapters();
   return (
-    <div className="slowroot-container">
-      <nav className="navbar">
-        <div className="nav-inner">
-          <Link href="/" className="nav-logo">slowroot</Link>
-          <div className="nav-links">
-            <Link href="/garden" className="nav-link">花园</Link>
-            <Link href="/practice" className="nav-link">实践</Link>
-            <Link href="/tools" className="nav-link">工具</Link>
-            <Link href="/about" className="nav-link">关于</Link>
-          </div>
+    <main className="sr-wrap sr-home">
+      <section className="sr-intro">
+        <div>
+          <h1>慢慢扎根，<br />从容生长<span className="sr-stamp">蔡蔡</span></h1>
+          <p>写小说，也拍日子。</p>
         </div>
-      </nav>
-
-      <section className="home-hero">
-        <h1 className="home-hero-title">
-          慢慢扎根，
-          <br />
-          从容生长
-        </h1>
-        <p className="home-hero-sub">
-          普通人的练习场。
-          <br />
-          有缘人看到，陪一程。
-        </p>
+        <Image src="/stories/lane.webp" alt="秋日的上海弄堂，一个系红围巾的姑娘走在梧桐树下" width={1920} height={768} priority unoptimized />
       </section>
 
-      <main className="home-shell">
-        <section className="home-section">
-          <div className="home-section-head">
-            <h2 className="seed-section-label">最近在长的</h2>
-            <Link href="/garden" className="home-link-quiet">花园全部 →</Link>
+      <section className="sr-feature">
+        <Link className="sr-picture" href={first.url} aria-label={'阅读' + first.title}>
+          <Image src={first.cover ?? '/stories/lane.webp'} alt="灯下的两副碗筷和一盘螃蟹" width={1536} height={655} unoptimized />
+        </Link>
+        <div>
+          <span className="sr-kicker">长篇小说 · 连载中</span>
+          <h2><Link href="/novel">慢慢生根</Link></h2>
+          <p>{first.paragraphs[0]}<br />{first.paragraphs[1]}</p>
+          <div className="sr-actions">
+            <Link className="sr-read" href={first.url}>读第一章 <span>→</span></Link>
+            <Link className="sr-more" href="/novel">全部章节</Link>
           </div>
-          <div className="seed-list">
-            {recentNodes.length === 0 && (
-              <p className="seed-empty">土还没翻。很快会有第一个冒芽。</p>
-            )}
-            {recentNodes.map((node) => (
-              <Link
-                key={node.slug}
-                href={`/garden/seed/${node.slug}`}
-                className="seed-item"
-              >
-                <div className="seed-item-meta">
-                  <span className="seed-item-date">{formatDate(node.updated)}</span>
-                  <span className={`seed-status seed-status--${node.status}`}>
-                    {STATUS_LABEL[node.status]}
-                  </span>
-                </div>
-                <h3 className="seed-item-title">{node.title}</h3>
-                {node.summary && (
-                  <p className="seed-item-summary">{node.summary}</p>
-                )}
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <section className="home-section">
-          <h2 className="seed-section-label">已长成的几块地</h2>
-          <div className="rooted-list">
-            {rootedEntries.map((entry) => (
-              <Link
-                key={entry.slug}
-                href={`/garden/${entry.slug}`}
-                className="rooted-item"
-              >
-                <span className="rooted-item-title">{entry.title}</span>
-                <span className="rooted-item-hint">{entry.hint}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <div className="home-about-wrap">
-          <Link href="/about" className="home-about-link">关于我 →</Link>
         </div>
-      </main>
+      </section>
 
-      <footer className="footer">
-        <p className="footer-text">
-          判断优先于行动。结构优先于工具。时间优先于速度。
-        </p>
-      </footer>
-    </div>
+      <div className="sr-pair">
+        <Link href="/walks">
+          <span className="sr-kicker">散步随想</span>
+          <h2>我对 AI 大睡理论的一点看法</h2>
+          <p>一个人研究了半年，决定不做。另一个人在家睡了半年觉。</p>
+          <span className="sr-more">读随想 · 看视频 →</span>
+        </Link>
+        <Link href="/films">
+          <span className="sr-kicker">小美好</span>
+          <h2>那些生活中的小美好</h2>
+          <p>小蔡蔡问我，小时候最羡慕哪个小姑娘。我说，明年的我。</p>
+          <span className="sr-more">看系列短片 →</span>
+        </Link>
+      </div>
+    </main>
   );
 }

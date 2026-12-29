@@ -5,6 +5,9 @@ import { headers } from 'next/headers';
 import './globals.css';
 import './tailwind.css';
 import './brand.css';
+import './reading.css';
+import Link from 'next/link';
+import Masthead from './components/Masthead';
 import { getSiteConfigByHost, getSiteUrlByHost } from '../lib/siteConfig';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -36,7 +39,12 @@ export default function RootLayout({
   return (
     <html lang="zh-CN">
       <body suppressHydrationWarning>
+        <Masthead />
         {children}
+        <footer className="sr-wrap sr-foot">
+          <Link href="/">slowroot</Link>
+          <Link href="/archive">往期 · 花园与实践 →</Link>
+        </footer>
         <SpeedInsights />
       </body>
     </html>

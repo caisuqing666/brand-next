@@ -33,18 +33,6 @@ export default function GardenThemePage({
 }: GardenThemePageProps) {
   return (
     <div className="slowroot-container">
-      <nav className="navbar">
-        <div className="nav-inner">
-          <Link href="/" className="nav-logo">slowroot</Link>
-          <div className="nav-links">
-            <Link href="/garden" className="nav-link active">花园</Link>
-            <Link href="/practice" className="nav-link">实践</Link>
-            <Link href="/tools" className="nav-link">工具</Link>
-            <Link href="/about" className="nav-link">关于</Link>
-          </div>
-        </div>
-      </nav>
-
       <div className="page-container">
         <header className="page-header">
           <h1 className="page-title">{title}</h1>
@@ -86,12 +74,6 @@ export default function GardenThemePage({
           </div>
         </section>
       </div>
-
-      <footer className="footer">
-        <p className="footer-text">
-          判断优先于行动。结构优先于工具。时间优先于速度。
-        </p>
-      </footer>
     </div>
   );
 }

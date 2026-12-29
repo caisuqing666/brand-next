@@ -20,7 +20,7 @@ const SITE_DEFINITIONS: SiteDefinition[] = [
     hostnames: ['slowroot.cc', 'www.slowroot.cc'],
     verificationEnvVar: 'GOOGLE_SITE_VERIFICATION_SLOWROOT',
     title: 'slowroot',
-    description: 'slowroot：一个关于结构、判断与慢生长的个人实验场。',
+    description: '慢慢扎根，从容生长。蔡蔡的连载小说《慢慢生根》、散步随想和短片《那些生活中的小美好》。',
   },
   {
     domain: 'gallup-tool.com',

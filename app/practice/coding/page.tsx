@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 const entries = [
   {
-    slug: 'openclaw-setup',
+    href: '/practice/coding/openclaw-setup',
     date: '2026-03-01',
     dateDisplay: '03-01',
     title: '从报错到自治：OpenClaw 系统构建实录',
@@ -10,7 +10,7 @@ const entries = [
     tag: '部署实录',
   },
   {
-    slug: 'first-idea-runs',
+    href: '/practice/coding/first-idea-runs',
     date: '2025-12-12',
     dateDisplay: '25-12-12',
     title: '当我第一次把想法运行起来',
@@ -18,7 +18,7 @@ const entries = [
     tag: '项目复盘',
   },
   {
-    slug: 'from-learning-to-running',
+    href: '/practice/coding/from-learning-to-running',
     date: '2026-03-08',
     dateDisplay: '03-08',
     title: '从“学会”到“跑通”',
@@ -26,7 +26,7 @@ const entries = [
     tag: '阶段总结',
   },
   {
-    slug: 'rhythm-structure-risk',
+    href: '/practice/rhythm-structure-risk',
     date: '2026-03-08',
     dateDisplay: '03-08',
     title: '节奏、结构、风险',
@@ -34,7 +34,7 @@ const entries = [
     tag: '与其他实践的关联文章',
   },
   {
-    slug: 'repetition-feedback-compounding',
+    href: '/practice/repetition-feedback-compounding',
     date: '2026-03-08',
     dateDisplay: '03-08',
     title: '重复、反馈、复利',
@@ -54,18 +54,6 @@ const nextEntries = [
 export default function CodingPage() {
   return (
     <div className="slowroot-container">
-      <nav className="navbar">
-        <div className="nav-inner">
-          <Link href="/" className="nav-logo">slowroot</Link>
-          <div className="nav-links">
-            <Link href="/garden" className="nav-link">花园</Link>
-            <Link href="/practice" className="nav-link active">实践</Link>
-            <Link href="/tools" className="nav-link">工具</Link>
-            <Link href="/about" className="nav-link">关于</Link>
-          </div>
-        </div>
-      </nav>
-
       <main className="note-page">
         <div className="note-shell">
           <header className="note-head">
@@ -126,8 +114,8 @@ export default function CodingPage() {
           <nav className="notes-list practice-branch-entry-list" aria-label="编程记录列表">
             {entries.map((entry) => (
               <Link
-                key={entry.slug}
-                href={`/practice/coding/${entry.slug}`}
+                key={entry.href}
+                href={entry.href}
                 className="notes-item"
               >
                 <span className="notes-item-date">{entry.dateDisplay}</span>
@@ -147,12 +135,6 @@ export default function CodingPage() {
           </div>
         </div>
       </main>
-
-      <footer className="footer">
-        <p className="footer-text">
-          判断优先于行动。结构优先于工具。时间优先于速度。
-        </p>
-      </footer>
     </div>
   );
 }

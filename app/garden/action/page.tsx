@@ -3,18 +3,6 @@ import Link from 'next/link';
 export default function ActionPage() {
   return (
     <div className="slowroot-container">
-      <nav className="navbar">
-        <div className="nav-inner">
-          <Link href="/" className="nav-logo">slowroot</Link>
-          <div className="nav-links">
-            <Link href="/garden" className="nav-link active">花园</Link>
-            <Link href="/practice" className="nav-link">实践</Link>
-            <Link href="/tools" className="nav-link">工具</Link>
-            <Link href="/about" className="nav-link">关于</Link>
-          </div>
-        </div>
-      </nav>
-
       <main className="note-page">
         <div className="note-shell">
           <header className="note-head">
@@ -152,20 +140,6 @@ export default function ActionPage() {
             <p>而这，也是我现在理解的 slowroot：不是一直向外铺开，而是先把自己收回来，再让真正有效的动作，慢慢长出来。</p>
           </article>
 
-          <section className="garden-section" style={{ marginTop: '2.5rem' }}>
-            <div className="garden-header">
-              <span className="evidence-eyebrow">对应工具</span>
-            </div>
-            <div className="garden-grid" style={{ gridTemplateColumns: '1fr' }}>
-              <Link href="/tools/endofday" className="garden-node">
-                <h3 className="node-title">对应工具：EndOfDay</h3>
-                <p className="node-question">
-                  当动作开始散开时，把今天先收成一件或三件真正能落地的事。
-                </p>
-              </Link>
-            </div>
-          </section>
-
           <section className="garden-section">
             <div className="garden-header">
               <span className="evidence-eyebrow">延伸阅读</span>
@@ -185,12 +159,6 @@ export default function ActionPage() {
           <Link href="/garden" className="note-back">← 回到花园</Link>
         </div>
       </main>
-
-      <footer className="footer">
-        <p className="footer-text">
-          判断优先于行动。结构优先于工具。时间优先于速度。
-        </p>
-      </footer>
     </div>
   );
 }

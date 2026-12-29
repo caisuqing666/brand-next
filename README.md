@@ -1,5 +1,26 @@
 # slowroot
 
+慢慢扎根，从容生长。蔡蔡写小说，也拍日子。
+
+## 本地预览
+
+Mac 上双击 `Slowroot.command`，预览期间保留终端窗口。默认地址为 [本机首页](http://127.0.0.1:3468/)。新克隆的项目先用 Node 22 执行 `npm ci`。开发用 `npm run dev`，预览站运行时请先结束预览，避免共用构建目录。
+
+## 更新内容
+
+- 《慢慢生根》每章一个 UTF-8 文件。参照 `content/novel/dinner.md`，用英文小写和连字符取文件名，例如 `new-chapter.md`。文件名决定章节网址，发表后请保留。
+- 文件开头写 `order`（不重复的正整数）、`title` 和可选的 `cover`。正文按空行分段，转场单独写一行「＊」并在前后留空行。正文作为纯文本显示。目录、前后章与站点地图随构建更新。只放准备公开的篇章。
+- 散步随想的文字在 `content/walks.json`，视频和小美好短片在 `public/stories`，配套同名封面和中文字幕。更新时同步检查首页摘句、配音及素材授权。
+- 四项导航集中在 `app/components/Masthead.tsx`。花园与实践从页脚「往期」进入。工具与资源仅保留旧网址，撤下入口不会阻止直接访问或搜索引擎读取。
+
+## 检查
+
+运行 `npm run lint`、`node --test tests/*.test.mjs` 和 `npm run build`。启动预览后，运行 `NODE_USE_ENV_PROXY=0 node scripts/check-reading.mjs`，检查从首页可达的站内页面、章节正文、媒体与旧链接。检查脚本也可接收本机其他端口的网址。
+
+---
+
+## 旧版项目说明（历史资料）
+
 slowroot 是一个围绕结构、判断与慢生长展开的个人品牌网站与数字花园项目。  
 `brand-next` 是仓库工程名，`slowroot` 是当前主站品牌名。
 

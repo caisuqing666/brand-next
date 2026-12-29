@@ -1,4 +1,3 @@
-import Link from 'next/link';
 
 const tools = [
   {
@@ -50,18 +49,6 @@ const tools = [
 export default function ToolsPage() {
   return (
     <div className="slowroot-container">
-      <nav className="navbar">
-        <div className="nav-inner">
-          <Link href="/" className="nav-logo">slowroot</Link>
-          <div className="nav-links">
-            <Link href="/garden" className="nav-link">花园</Link>
-            <Link href="/practice" className="nav-link">实践</Link>
-            <Link href="/tools" className="nav-link active">工具</Link>
-            <Link href="/about" className="nav-link">关于</Link>
-          </div>
-        </div>
-      </nav>
-
       <div className="page-container">
         <header className="page-header">
           <p className="hero-brand">TOOLS / 接口</p>
@@ -107,10 +94,6 @@ export default function ToolsPage() {
           </div>
         </section>
       </div>
-
-      <footer className="footer">
-        <p className="footer-text">slowroot</p>
-      </footer>
     </div>
   );
 }

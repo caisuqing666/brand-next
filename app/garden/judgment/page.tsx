@@ -3,18 +3,6 @@ import Link from 'next/link';
 export default function JudgmentPage() {
   return (
     <div className="slowroot-container">
-      <nav className="navbar">
-        <div className="nav-inner">
-          <Link href="/" className="nav-logo">slowroot</Link>
-          <div className="nav-links">
-            <Link href="/garden" className="nav-link active">花园</Link>
-            <Link href="/practice" className="nav-link">实践</Link>
-            <Link href="/tools" className="nav-link">工具</Link>
-            <Link href="/about" className="nav-link">关于</Link>
-          </div>
-        </div>
-      </nav>
-
       <main className="note-page">
         <div className="note-shell">
           <header className="note-head">
@@ -148,20 +136,6 @@ export default function JudgmentPage() {
             <p>而这，也是我现在理解的 slowroot：不是急着回答，而是在回来、站稳之后，让真正属于自己的判断，慢慢浮出来。</p>
           </article>
 
-          <section className="garden-section" style={{ marginTop: '2.5rem' }}>
-            <div className="garden-header">
-              <span className="evidence-eyebrow">对应工具</span>
-            </div>
-            <div className="garden-grid" style={{ gridTemplateColumns: '1fr' }}>
-              <Link href="/tools/gallup" className="garden-node">
-                <h3 className="node-title">对应工具：Gallup 判断</h3>
-                <p className="node-question">
-                  把优势语言带进真实决策现场，让判断不只停留在解释自己，而是真正进入选择。
-                </p>
-              </Link>
-            </div>
-          </section>
-
           <section className="garden-section">
             <div className="garden-header">
               <span className="evidence-eyebrow">延伸阅读</span>
@@ -181,12 +155,6 @@ export default function JudgmentPage() {
           <Link href="/garden" className="note-back">← 回到花园</Link>
         </div>
       </main>
-
-      <footer className="footer">
-        <p className="footer-text">
-          判断优先于行动。结构优先于工具。时间优先于速度。
-        </p>
-      </footer>
     </div>
   );
 }

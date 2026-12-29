@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 const entries = [
   {
-    slug: 'running-and-code',
+    href: '/practice/running/running-and-code',
     date: '2025-12-04',
     dateDisplay: '25-12-04',
     title: '在跑步与代码之间，我找到了自己的节奏',
@@ -10,7 +10,7 @@ const entries = [
     tag: '与其他实践的关联文章',
   },
   {
-    slug: 'first-full-marathon',
+    href: '/practice/running/first-full-marathon',
     date: '2021-10-03',
     dateDisplay: '21-10-03',
     title: '没有人是单独完成一场马拉松的',
@@ -18,7 +18,7 @@ const entries = [
     tag: '阶段总结',
   },
   {
-    slug: 'from-breakthrough-to-return',
+    href: '/practice/running/from-breakthrough-to-return',
     date: '2026-03-08',
     dateDisplay: '03-08',
     title: '从追求突破，到学会回归',
@@ -26,7 +26,7 @@ const entries = [
     tag: '阶段总结',
   },
   {
-    slug: 'rhythm-structure-risk',
+    href: '/practice/rhythm-structure-risk',
     date: '2026-03-08',
     dateDisplay: '03-08',
     title: '节奏、结构、风险',
@@ -34,7 +34,7 @@ const entries = [
     tag: '与其他实践的关联文章',
   },
   {
-    slug: 'repetition-feedback-compounding',
+    href: '/practice/repetition-feedback-compounding',
     date: '2026-03-08',
     dateDisplay: '03-08',
     title: '重复、反馈、复利',
@@ -53,18 +53,6 @@ const nextEntries = [
 export default function RunningPage() {
   return (
     <div className="slowroot-container">
-      <nav className="navbar">
-        <div className="nav-inner">
-          <Link href="/" className="nav-logo">slowroot</Link>
-          <div className="nav-links">
-            <Link href="/garden" className="nav-link">花园</Link>
-            <Link href="/practice" className="nav-link active">实践</Link>
-            <Link href="/tools" className="nav-link">工具</Link>
-            <Link href="/about" className="nav-link">关于</Link>
-          </div>
-        </div>
-      </nav>
-
       <main className="note-page">
         <div className="note-shell">
           <header className="note-head">
@@ -125,8 +113,8 @@ export default function RunningPage() {
           <nav className="notes-list practice-branch-entry-list" aria-label="跑步记录列表">
             {entries.map((entry) => (
               <Link
-                key={entry.slug}
-                href={`/practice/running/${entry.slug}`}
+                key={entry.href}
+                href={entry.href}
                 className="notes-item"
               >
                 <span className="notes-item-date">{entry.dateDisplay}</span>
@@ -146,12 +134,6 @@ export default function RunningPage() {
           </div>
         </div>
       </main>
-
-      <footer className="footer">
-        <p className="footer-text">
-          判断优先于行动。结构优先于工具。时间优先于速度。
-        </p>
-      </footer>
     </div>
   );
 }

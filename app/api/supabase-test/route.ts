@@ -1,7 +1,6 @@
 export const runtime = 'edge';
 
 import { NextResponse } from 'next/server';
-import { supabase, createServerClient } from '@/lib/supabaseClient';
 
 /**
  * 测试 Supabase 连接
@@ -13,6 +12,11 @@ export async function GET() {
     const hasUrl = !!process.env.NEXT_PUBLIC_SUPABASE_URL;
     const hasAnonKey = !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     const hasServiceKey = !!process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+    if (!hasUrl || !hasAnonKey) {
+      return NextResponse.json({ success: false, error: 'Supabase 未配置' }, { status: 503 });
+    }
+    const { supabase, createServerClient } = await import('../../../lib/supabaseClient');
 
     // 测试基本连接
     const { data, error } = await supabase.from('_realtime').select('count').limit(1);

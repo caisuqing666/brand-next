@@ -8,14 +8,6 @@ interface GrowingPageProps {
   activeNav?: NavKey;
 }
 
-const NAV_LINKS: Array<{ href: string; label: string; key: NavKey }> = [
-  { href: '/garden', label: '花园', key: 'garden' },
-  { href: '/practice', label: '实践', key: 'practice' },
-  { href: '/tools', label: '工具', key: 'tools' },
-  { href: '/library', label: '资源', key: 'library' },
-  { href: '/about', label: '关于', key: 'about' },
-];
-
 const BACK_LINKS: Record<NavKey, { text: string; href: string }> = {
   garden: { text: '回到花园', href: '/garden' },
   practice: { text: '回到实践', href: '/practice' },
@@ -29,23 +21,6 @@ export default function GrowingPage({ sectionName, hint, activeNav }: GrowingPag
 
   return (
     <div className="slowroot-container">
-      <nav className="navbar">
-        <div className="nav-inner">
-          <Link href="/" className="nav-logo">slowroot</Link>
-          <div className="nav-links">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.key}
-                href={link.href}
-                className={`nav-link ${activeNav === link.key ? 'active' : ''}`.trim()}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </nav>
-
       <main className="growing-page">
         <div className="growing-shell">
           <div className="growing-mark" aria-hidden="true">

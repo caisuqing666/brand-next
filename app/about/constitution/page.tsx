@@ -62,18 +62,6 @@ const principles = [
 export default function AboutConstitutionPage() {
   return (
     <div className="slowroot-container">
-      <nav className="navbar">
-        <div className="nav-inner">
-          <Link href="/" className="nav-logo">slowroot</Link>
-          <div className="nav-links">
-            <Link href="/garden" className="nav-link">花园</Link>
-            <Link href="/practice" className="nav-link">实践</Link>
-            <Link href="/tools" className="nav-link">工具</Link>
-            <Link href="/about" className="nav-link active">关于</Link>
-          </div>
-        </div>
-      </nav>
-
       <main className="note-page">
         <div className="note-shell">
           <header className="note-head">
@@ -114,27 +102,9 @@ export default function AboutConstitutionPage() {
             <p>不是为了看起来坚定，而是为了在复杂里，仍然知道自己不想失去什么。</p>
           </article>
 
-          <section className="garden-section" style={{ marginTop: '2.5rem' }}>
-            <div className="garden-header">
-              <span className="evidence-eyebrow">继续往下看</span>
-            </div>
-            <div className="garden-grid" style={{ gridTemplateColumns: '1fr' }}>
-              <Link href="/about/system" className="garden-node">
-                <h3 className="node-title">系统骨架</h3>
-                <p className="node-question">如果这些是边界与原则，那 slowroot 具体是怎样长成一套系统的，可以继续往这里看。</p>
-              </Link>
-            </div>
-          </section>
-
           <Link href="/about" className="note-back">← 回到关于</Link>
         </div>
       </main>
-
-      <footer className="footer">
-        <p className="footer-text">
-          判断优先于行动。结构优先于工具。时间优先于速度。
-        </p>
-      </footer>
     </div>
   );
 }

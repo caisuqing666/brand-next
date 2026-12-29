@@ -42,33 +42,12 @@ const defaultConfig = {
   back: { text: '回到首页', href: '/' },
 };
 
-const NAV_LINKS = [
-  { href: '/garden', label: '花园' },
-  { href: '/practice', label: '实践' },
-  { href: '/tools', label: '工具' },
-  { href: '/library', label: '资源' },
-  { href: '/about', label: '关于' },
-];
-
 export default function NotFound() {
   const pathname = usePathname();
   const match = growingConfig.find((c) => pathname.startsWith(c.prefix)) ?? defaultConfig;
 
   return (
     <div className="slowroot-container">
-      <nav className="navbar">
-        <div className="nav-inner">
-          <Link href="/" className="nav-logo">slowroot</Link>
-          <div className="nav-links">
-            {NAV_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className="nav-link">
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </nav>
-
       <main className="growing-page">
         <div className="growing-shell">
           <div className="growing-mark" aria-hidden="true">

@@ -7,17 +7,13 @@ const gardenSource = fs.readFileSync(path.join(root, 'app/garden/page.tsx'), 'ut
 
 const requiredCopy = [
   'Garden · 花园',
-  '这里不是为了更快得出答案，',
-  '而是为了回到一个还能继续生长的位置。',
-  '有些判断还没有定型，',
-  '有些结构还在慢慢长出来，',
-  '有些问题也不会立刻结束。',
-  '但正是在这里，',
-  '很多东西开始有了根。',
   '临在归位',
   '判断优先',
   '执行边界',
   '复盘沉淀',
+  'getAllNodes()',
+  '/garden/seed/',
+  'STATUS_LABEL[node.status]',
 ];
 
 for (const copy of requiredCopy) {

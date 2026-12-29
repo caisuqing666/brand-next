@@ -7,7 +7,7 @@ const toolsSource = fs.readFileSync(path.join(root, 'app/tools/page.tsx'), 'utf8
 
 assert.match(
   toolsSource,
-  /不是为了做更多。/,
+  /这些工具不替人决定。它们只是把判断重新接回现实。/,
   'Expected tools page subtitle to introduce the structural purpose of the tools page',
 );
 
@@ -66,7 +66,7 @@ const requiredCopy = [
   'title: \'赛博问卜\'',
   'step: \'04\'',
   'anchor: \'先照见\'',
-  'description: \'有些时候，不是立刻分析，而是先把当下照出来。\'',
+  'description: \'当你已经想了很多，却还是说不清楚自己到底在怕什么时。\'',
   '这些工具不替人决定。',
   '它们只是把判断重新接回现实。',
   '进入工具',

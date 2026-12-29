@@ -36,18 +36,6 @@ const branches = [
 export default function LibraryPage() {
   return (
     <div className="slowroot-container">
-      <nav className="navbar">
-        <div className="nav-inner">
-          <Link href="/" className="nav-logo">slowroot</Link>
-          <div className="nav-links">
-            <Link href="/garden" className="nav-link">花园</Link>
-            <Link href="/practice" className="nav-link">实践</Link>
-            <Link href="/tools" className="nav-link">工具</Link>
-            <Link href="/about" className="nav-link">关于</Link>
-          </div>
-        </div>
-      </nav>
-
       <main className="note-page">
         <div className="note-shell">
           <header className="note-head">
@@ -80,10 +68,6 @@ export default function LibraryPage() {
           </div>
         </div>
       </main>
-
-      <footer className="footer">
-        <p className="footer-text">slowroot</p>
-      </footer>
     </div>
   );
 }

@@ -3,18 +3,6 @@ import Link from 'next/link';
 export default function ReviewAssetsPage() {
   return (
     <div className="slowroot-container">
-      <nav className="navbar">
-        <div className="nav-inner">
-          <Link href="/" className="nav-logo">slowroot</Link>
-          <div className="nav-links">
-            <Link href="/garden" className="nav-link active">花园</Link>
-            <Link href="/practice" className="nav-link">实践</Link>
-            <Link href="/tools" className="nav-link">工具</Link>
-            <Link href="/about" className="nav-link">关于</Link>
-          </div>
-        </div>
-      </nav>
-
       <div className="page-container">
         <header className="page-header">
           <h1 className="page-title">资产化</h1>
@@ -42,11 +30,6 @@ export default function ReviewAssetsPage() {
             </ol>
           </div>
 
-          <div style={{ marginBottom: '2rem' }}>
-            <h2 style={{ fontSize: '1.1rem', marginBottom: '0.5rem', color: 'var(--structure)' }}>证据</h2>
-            <p style={{ color: 'var(--structure-soft)' }}>→ <Link href="/library/tools" style={{ color: 'var(--accent)' }}>我的模板库</Link></p>
-          </div>
-
           <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.5rem' }}>
             <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem', color: 'var(--structure)' }}>下一步（最小行动）</h3>
             <p style={{ color: 'var(--structure-soft)' }}>→ 从本周复盘里摘出 1 句"规则句"，单独存档</p>
@@ -57,10 +40,6 @@ export default function ReviewAssetsPage() {
           </div>
         </section>
       </div>
-
-      <footer className="footer">
-        <p className="footer-text">判断优先于行动。结构优先于工具。时间优先于速度。</p>
-      </footer>
     </div>
   );
 }

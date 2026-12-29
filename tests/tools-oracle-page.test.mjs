@@ -8,11 +8,11 @@ const oracleSource = fs.readFileSync(path.join(root, 'app/tools/oracle/page.tsx'
 const requiredCopy = [
   '我为什么把「赛博问卜」留在 slowroot 的外链工具组里',
   '借一面镜子，看清当下。',
-  '它不是替你决定。',
-  '它更像把你已经感觉到、却还没有说清的东西，轻轻照出来。',
-  '我不把它当答案，更把它当镜子。',
-  '有时候，人不是没有感觉，',
-  '而是被太多声音盖住了。',
+  '你当下的反应才是真的',
+  '一开始完全只是好玩。',
+  '如果临在是正门，问卜就是侧门。',
+  'rel="noopener noreferrer"',
+  'href="/tools"',
 ];
 
 for (const copy of requiredCopy) {

@@ -16,7 +16,7 @@ const sharedClasses = [
   'note-intro',
   'note-section-grid',
   'note-section-title',
-  'note-section-label',
+  'note-section-card',
   'note-closing',
 ];
 
@@ -35,6 +35,8 @@ for (const file of files) {
 for (const file of files.slice(1)) {
   const source = fs.readFileSync(path.join(root, file), 'utf8');
 
+  assert.match(source, /note-section-label/);
+  assert.match(source, /note-section-copy/);
   assert.match(
     source,
     /note-back-wrap/,
@@ -44,7 +46,7 @@ for (const file of files.slice(1)) {
 
 const globalsSource = fs.readFileSync(path.join(root, 'app/globals.css'), 'utf8');
 
-for (const className of [...sharedClasses, 'note-back-wrap', 'note-section-card', 'note-section-copy']) {
+for (const className of [...sharedClasses, 'note-back-wrap', 'note-section-label', 'note-section-copy']) {
   assert.match(
     globalsSource,
     new RegExp(`\\.${className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`),
